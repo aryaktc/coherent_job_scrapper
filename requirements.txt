@@ -1,0 +1,45 @@
+# ============================================
+# Hiring Intelligence Platform - Dependencies
+# ============================================
+
+# --- Web Framework ---
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# --- Database ---
+sqlalchemy
+psycopg2-binary
+alembic
+
+# --- Scraping ---
+requests
+beautifulsoup4
+lxml
+playwright
+tenacity
+fake-useragent
+
+# --- Data Processing ---
+pandas
+numpy
+
+# --- Dashboard ---
+streamlit
+plotly
+
+# --- AI Layer ---
+openai
+
+# --- Utilities ---
+python-dotenv
+python-dateutil
+
+# --- Testing ---
+pytest
+pytest-asyncio
+httpx
+
+# --- Logging ---
+python-json-logger

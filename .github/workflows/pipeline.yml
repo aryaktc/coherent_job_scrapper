@@ -1,0 +1,48 @@
+name: Hiring Intelligence Pipeline
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # Allow manual triggers
+
+env:
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  MAX_REQUESTS_PER_MINUTE: "10"
+  MIN_REQUEST_DELAY: "3"
+  MAX_REQUEST_DELAY: "6"
+
+jobs:
+  run-pipeline:
+    name: Scrape → Clean → Load DB
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pipeline (scrape → clean → load DB)
+        run: |
+          python -m src.scheduler
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      - name: Log pipeline results
+        if: always()
+        run: |
+          echo "Pipeline execution completed at $(date -u)"
+          echo "Exit code: $?"
