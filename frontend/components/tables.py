@@ -45,12 +45,14 @@ def data_table(
     elif export_key:
         _export_buttons(df, export_key)
 
-    st.dataframe(
-        df,
-        use_container_width=True,
-        hide_index=True,
-        height=height,
-    )
+    kwargs = {
+        "use_container_width": True,
+        "hide_index": True,
+    }
+    if height is not None:
+        kwargs["height"] = height
+
+    st.dataframe(df, **kwargs)
 
 
 def _export_buttons(df: pd.DataFrame, key: str) -> None:
