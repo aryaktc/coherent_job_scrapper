@@ -154,10 +154,14 @@ def get_hiring_velocity(db: Session, days: int = 30) -> list[dict]:
         .all()
     )
 
-    return [
-        {"date": r.date.strftime("%Y-%m-%d") if r.date else "", "count": r.count}
-        for r in daily
-    ]
+    date_map = {(now - timedelta(days=i)).strftime("%Y-%m-%d"): 0 for i in range(days-1, -1, -1)}
+    for r in daily:
+        if r.date:
+            d_str = r.date.strftime("%Y-%m-%d")
+            if d_str in date_map:
+                date_map[d_str] = r.count
+
+    return [{"date": k, "count": v} for k, v in date_map.items()]
 
 
 def get_industry_velocity(db: Session, days: int = 30) -> list[dict]:
@@ -179,14 +183,21 @@ def get_industry_velocity(db: Session, days: int = 30) -> list[dict]:
         .all()
     )
 
-    return [
-        {
-            "date": r.date.strftime("%Y-%m-%d") if r.date else "",
-            "industry": r.industry,
-            "count": r.count,
-        }
-        for r in daily
-    ]
+    industries = {r.industry for r in daily if r.industry}
+    results = []
+    
+    for ind in industries:
+        date_map = {(now - timedelta(days=i)).strftime("%Y-%m-%d"): 0 for i in range(days-1, -1, -1)}
+        for r in daily:
+            if r.industry == ind and r.date:
+                d_str = r.date.strftime("%Y-%m-%d")
+                if d_str in date_map:
+                    date_map[d_str] = r.count
+                    
+        for k, v in date_map.items():
+            results.append({"date": k, "industry": ind, "count": v})
+            
+    return results
 
 
 # ═══════════════════════════════════════════════════════════════════════════
