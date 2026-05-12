@@ -6,49 +6,102 @@ A production-grade B2B intelligence platform and job scraper that tracks hiring 
 
 ---
 
-## 🎯 Business Problem
+## 🚀 Live Demo
 
-Consulting firms and investment firms use hiring activity as a **leading indicator** of:
+**Frontend Dashboard:** [https://aryakjobscrapper.streamlit.app/](https://aryakjobscrapper.streamlit.app/)
 
-- **Industry growth** — Which sectors are expanding?
-- **AI adoption** — Who's investing in AI talent?
-- **Business expansion** — Where are companies scaling?
-- **Economic momentum** — Is hiring accelerating or decelerating?
-- **Technology trends** — What skills are in demand?
-
-This platform helps analysts identify:
-- Which industries are heating up
-- Which technologies are in demand
-- Where hiring is accelerating
-- What skills are trending
-
-### Target Industries
-| Industry | Focus Areas |
-|---|---|
-| 🤖 AI/ML | Artificial intelligence, machine learning, deep learning |
-| 💳 Fintech | Financial technology, payments, digital banking |
-| 🏥 Healthcare | Health tech, biotech, clinical technology |
-| 🔒 Cybersecurity | Information security, threat detection, compliance |
+**API Documentation:** [https://aryak-job-scrapper.onrender.com/docs](https://aryak-job-scrapper.onrender.com/docs)
 
 ---
 
-## 🏗️ Architecture
+## 📈 Dashboard Preview
 
-```
-Data Sources → Scraper Adapters → Cleaning Pipeline → PostgreSQL → API + Dashboard
-                                                                  ↓
-                                                            AI Enrichment
-```
+> **Note:** High-quality PNG screenshots of the deployed dashboard should be placed in the `screenshots/` folder.
 
-See [docs/architecture.md](docs/architecture.md) for the full system architecture diagram.
+![Executive Overview](screenshots/executive-overview.png)
+
+![Skills Intelligence](screenshots/skills-intelligence.png)
+
+![Geographic Intelligence](screenshots/geographic-intelligence.png)
+
+![AI Insights](screenshots/ai-insights.png)
+
+---
+
+## 🎥 Demo Video
+
+[▶️ Watch Full Demo](https://your-demo-link-here)
+
+*A 5–8 minute walkthrough covering:*
+- Architecture explanation
+- Dashboard walkthrough
+- Scraper demonstration
+- AI insights showcase
+
+---
+
+## ✨ Key Features
+
+- **Automated multi-source job scraping**
+- **Hiring intelligence analytics**
+- **AI-powered market insights**
+- **Skills demand tracking**
+- **Geographic hiring intelligence**
+- **FastAPI REST APIs**
+- **Streamlit analytics dashboard**
+- **PostgreSQL-backed ETL pipeline**
+- **Scheduled automation with GitHub Actions**
+- **Hiring Momentum Score™**
+
+---
+
+## 💼 Business Value
+
+Designed specifically to empower consulting firms, investment firms, market analysts, and strategy teams. This platform helps organizations:
+
+- **Identify fast-growing industries** before they hit mainstream reports.
+- **Track AI adoption** across traditional and non-traditional sectors.
+- **Analyze hiring acceleration** as a leading indicator of business expansion.
+- **Monitor technology trends** to understand where venture capital and enterprise budgets are flowing.
+- **Understand labor market signals** to make data-driven investment and consulting recommendations.
+
+---
+
+## 💡 Example Insights
+
+- 📈 **“AI/ML hiring increased 42% week-over-week.”**
+- 🚀 **“AWS and Kubernetes demand surged in fintech.”**
+- 🌍 **“Bangalore remains the leading AI hiring hub.”**
+- 🔒 **“Cybersecurity hiring accelerated across enterprise companies.”**
+
+---
+
+## 🏗️ System Architecture
+
+![Architecture Diagram](screenshots/architecture-diagram.png)
+
+*Data Sources → Scraper Adapters → Cleaning Pipeline → PostgreSQL → API + Dashboard → AI Enrichment*
+
+See [`docs/architecture.md`](docs/architecture.md) for the full system architecture documentation.
 
 ### Key Design Principles
-- **Modular source adapters** — New job sources can be added without changing downstream layers
-- **PostgreSQL only** — No SQLite fallback; consistent SQL dialect everywhere
-- **Polite scraping** — Randomized delays, user agents, exponential backoff, rate limiting
-- **API versioning** — All endpoints under `/api/v1/`
-- **Structured logging** — JSON-formatted logs across all modules
-- **Graceful degradation** — One failed source never crashes the pipeline
+- **Modular source adapters:** New job sources can be added without changing downstream layers.
+- **PostgreSQL only:** No SQLite fallback; consistent SQL dialect everywhere.
+- **Polite scraping:** Randomized delays, user agents, exponential backoff, rate limiting.
+- **API versioning:** All endpoints under `/api/v1/`.
+- **Structured logging:** JSON-formatted logs across all modules.
+- **Graceful degradation:** One failed source never crashes the pipeline.
+
+---
+
+## ⚙️ Engineering Challenges & Solutions
+
+- **Indeed scraping reliability:** Overcame dynamic rendering and anti-bot measures using sophisticated headers, user-agent rotation, and fallback parsing logic.
+- **Rate limiting:** Implemented robust exponential backoff, jitter, and polite scraping delays via the `tenacity` library to prevent IP bans.
+- **Data normalization:** Designed a flexible transformation layer to clean messy job titles, extract standardized skill lists from unstructured text, and parse highly variable salary strings.
+- **API scalability:** Utilized FastAPI's asynchronous architecture paired with SQLAlchemy connection pooling to handle high-concurrency analytical queries.
+- **Dashboard performance:** Optimized complex PostgreSQL aggregations directly in the database (e.g., date truncation and conditional counts) to keep Streamlit rendering lightning fast.
+- **Graceful failure handling:** Built isolated runner components so that if one adapter fails or timeouts, the orchestrator safely logs the error and continues with other sources.
 
 ---
 
@@ -56,88 +109,38 @@ See [docs/architecture.md](docs/architecture.md) for the full system architectur
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.11, FastAPI, SQLAlchemy |
-| Database | PostgreSQL (Supabase) |
-| Scraping | requests, BeautifulSoup4, tenacity |
-| Data Processing | pandas |
-| Dashboard | Streamlit, Plotly |
-| AI Layer | OpenAI API (optional, with rule-based fallback) |
-| Automation | GitHub Actions (cron every 6 hours) |
-| Deployment | Render (API), Supabase (DB), Streamlit Cloud (Dashboard) |
+| **Backend** | Python 3.11, FastAPI, SQLAlchemy |
+| **Database** | PostgreSQL (Supabase) |
+| **Scraping** | requests, BeautifulSoup4, tenacity |
+| **Data Processing** | pandas |
+| **Dashboard** | Streamlit, Plotly |
+| **AI Layer** | OpenAI API (optional, with rule-based fallback) |
+| **Automation** | GitHub Actions (cron every 6 hours) |
+| **Deployment** | Render (API), Supabase (DB), Streamlit Cloud (Dashboard) |
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 hiring-intelligence-platform/
-├── README.md
-├── requirements.txt
-├── .env.example
-├── .gitignore
-│
 ├── data/
 │   ├── raw/                    # Timestamped raw JSON snapshots
 │   └── processed/              # Cleaned CSV exports
-│
 ├── src/
-│   ├── scraper/
-│   │   ├── __init__.py         # BaseSourceAdapter exports
-│   │   ├── fetcher.py          # Indeed + Greenhouse adapters
-│   │   ├── parser.py           # HTML/JSON parsers + skills extraction
-│   │   └── scraper_runner.py   # Orchestrator
-│   │
-│   ├── cleaning/
-│   │   ├── __init__.py
-│   │   └── transform.py        # Full cleaning pipeline
-│   │
-│   ├── database/
-│   │   ├── __init__.py
-│   │   ├── models.py           # SQLAlchemy ORM (jobs table)
-│   │   ├── db.py               # Engine/session management
-│   │   └── loader.py           # UPSERT logic
-│   │
-│   ├── api/
-│   │   ├── __init__.py
-│   │   ├── main.py             # FastAPI app
-│   │   └── routes.py           # Versioned API routes
-│   │
-│   ├── ai/
-│   │   ├── __init__.py
-│   │   └── enrich.py           # AI enrichment (OpenAI + fallback)
-│   │
-│   ├── utils/
-│   │   ├── __init__.py
-│   │   └── logger.py           # Structured JSON logging
-│   │
-│   └── scheduler.py            # ETL pipeline orchestrator
-│
+│   ├── scraper/                # Fetchers, parsers, orchestrator
+│   ├── cleaning/               # ETL transformation logic
+│   ├── database/               # ORM models, session management, upserts
+│   ├── api/                    # FastAPI routes and endpoints
+│   ├── ai/                     # OpenAI integration and prompt engineering
+│   └── utils/                  # Structured JSON logger
 ├── frontend/
-│   ├── app.py                  # Streamlit main app
-│   ├── pages/
-│   │   ├── executive_overview.py
-│   │   ├── industry_intelligence.py
-│   │   ├── skills_intelligence.py
-│   │   ├── geographic_intelligence.py
-│   │   └── ai_insights.py
-│   └── components/
-│       ├── charts.py
-│       ├── filters.py
-│       └── metrics.py
-│
-├── tests/
-│   ├── test_scraper.py
-│   ├── test_cleaning.py
-│   └── test_api.py
-│
-├── docs/
-│   ├── architecture.md
-│   ├── cleaning_decisions.md
-│   └── ai_writeup.md
-│
-└── .github/
-    └── workflows/
-        └── pipeline.yml        # Cron automation (every 6 hours)
+│   ├── app.py                  # Streamlit entry point
+│   ├── views/                  # Dashboard pages (Executive, Industry, Skills, etc.)
+│   └── components/             # Reusable UI charts, tables, metrics
+├── tests/                      # Pytest suite (scraper, cleaning, API)
+├── docs/                       # Architectural decisions and AI writeups
+└── .github/workflows/          # Cron automation (every 6 hours)
 ```
 
 ---
@@ -152,8 +155,8 @@ hiring-intelligence-platform/
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/your-org/hiring-intelligence-platform.git
-cd hiring-intelligence-platform
+git clone https://github.com/aryaktc/coherent_job_scrapper.git
+cd coherent_job_scrapper
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -163,41 +166,31 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env with your database credentials
 ```
 
 Required variables:
 ```env
-DATABASE_URL=postgresql://user:password@host:5432/hiring_intelligence
+DATABASE_URL=postgresql://user:password@host:5432/postgres
 ```
 
-Optional:
+Optional variables for AI insights:
 ```env
-OPENAI_API_KEY=sk-your-key-here  # For AI insights
+OPENAI_API_KEY=sk-your-key-here
 ```
 
-### 3. Initialize Database
+### 3. Initialize & Run
 
 ```bash
+# Initialize DB tables
 python -c "from src.database.db import init_db; init_db()"
-```
 
-### 4. Run the Pipeline
-
-```bash
+# Run the scraping pipeline
 python -m src.scheduler
-```
 
-### 5. Start the API
-
-```bash
+# Start the API
 uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
-```
 
-### 6. Launch the Dashboard
-
-```bash
-cd hiring-intelligence-platform
+# Launch the Dashboard
 streamlit run frontend/app.py
 ```
 
@@ -205,65 +198,26 @@ streamlit run frontend/app.py
 
 ## 📡 API Documentation
 
-Base URL: `http://localhost:8000`
-
-### Endpoints
+**Base URL:** `http://localhost:8000`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Health check |
-| GET | `/api/v1/health` | API v1 health check |
+| GET | `/health` | API health check |
 | GET | `/api/v1/jobs` | List jobs (paginated, filterable) |
-| GET | `/api/v1/jobs/{id}` | Get single job |
 | GET | `/api/v1/stats/hiring-trends` | Industry hiring trends |
 | GET | `/api/v1/stats/top-skills` | Most demanded skills |
 | GET | `/api/v1/stats/top-locations` | Top hiring locations |
 
-### Query Parameters (GET /api/v1/jobs)
-
-| Parameter | Type | Description |
-|---|---|---|
-| industry | string | Filter by industry |
-| location | string | Filter by normalized location |
-| skill | string | Filter by skill (JSONB contains) |
-| company | string | Filter by company name |
-| page | int | Page number (default: 1) |
-| page_size | int | Results per page (default: 20, max: 100) |
-
-### Example
-
+**Example Queries:**
 ```bash
 # List AI/ML jobs in Bangalore
 curl "http://localhost:8000/api/v1/jobs?industry=AI/ML&location=Bangalore"
 
-# Get top skills
+# Get top 10 skills
 curl "http://localhost:8000/api/v1/stats/top-skills?limit=10"
 ```
 
-Interactive docs at: `http://localhost:8000/docs`
-
----
-
-## 🖥️ Dashboard
-
-The Streamlit dashboard provides five intelligence pages:
-
-1. **Executive Overview** — KPIs, industry breakdown, top companies
-2. **Industry Intelligence** — Per-industry deep dive with growth analysis
-3. **Skills Intelligence** — Skill demand heatmap, cross-industry patterns
-4. **Geographic Intelligence** — Hiring hotspots, remote vs on-site analysis
-5. **AI Insights** — AI-powered trend summaries, market signals, executive briefings
-
----
-
-## 🤖 AI Layer
-
-The platform includes an optional AI enrichment layer powered by OpenAI.
-
-- **With API key**: GPT-4o-mini generates professional analyst-grade insights
-- **Without API key**: Rule-based fallback generates insights from statistics
-
-See [docs/ai_writeup.md](docs/ai_writeup.md) for details.
+Interactive documentation available at `/docs`.
 
 ---
 
@@ -287,53 +241,25 @@ See [docs/ai_writeup.md](docs/ai_writeup.md) for details.
 
 ---
 
-## 🧪 Testing
+## 🚀 Future Improvements
 
-```bash
-pytest tests/ -v
-```
-
-Tests cover:
-- **Scraper**: Skills extraction, HTML/JSON parsing, mocked HTTP
-- **Cleaning**: Title normalization, location normalization, salary parsing, deduplication
-- **API**: All endpoints with mocked database
-
----
-
-## ⚙️ Environment Variables
-
-| Variable | Required | Description |
-|---|---|---|
-| DATABASE_URL | ✅ | PostgreSQL connection string |
-| OPENAI_API_KEY | ❌ | OpenAI API key for AI insights |
-| SCRAPE_BASE_URL | ❌ | Indeed base URL (default: indeed.com) |
-| MAX_REQUESTS_PER_MINUTE | ❌ | Rate limit (default: 10) |
-| MIN_REQUEST_DELAY | ❌ | Min delay between requests in seconds (default: 2) |
-| MAX_REQUEST_DELAY | ❌ | Max delay between requests in seconds (default: 5) |
-| API_HOST | ❌ | API host (default: 0.0.0.0) |
-| API_PORT | ❌ | API port (default: 8000) |
+- **Additional job sources:** Expand adapters to LinkedIn, Glassdoor, and niche boards like Wellfound.
+- **Real-time streaming:** Migrate batch ETL to Kafka/Redpanda for continuous ingestion.
+- **Advanced ML forecasting:** Implement predictive models for skill demand 6–12 months out.
+- **Alert systems:** Automated Slack/Email notifications when specific hiring anomalies occur.
+- **Executive PDF reports:** Automated generation of stylized monthly industry briefings.
+- **Historical trend warehousing:** Snowflake integration for multi-year comparative analysis.
+- **Semantic search:** Vectorize job descriptions with pgvector for natural language query capabilities.
 
 ---
 
-## 🚫 Non-Goals
+## 🤝 Built For
 
-This project intentionally does **NOT** include:
-
-- Real-time streaming pipelines
-- Distributed scraping infrastructure
-- Kubernetes orchestration
-- Large-scale ML training
-- Multi-tenant authentication
-
-The project prioritizes:
-
-- ✅ Reliability
-- ✅ Clean architecture
-- ✅ Production-ready fundamentals
-- ✅ Maintainability
-- ✅ Clear business value
-
-within the assignment scope.
+Designed as a production-grade labor market intelligence platform for:
+- Consulting firms
+- Investment analysts
+- Market intelligence teams
+- Strategy professionals
 
 ---
 
